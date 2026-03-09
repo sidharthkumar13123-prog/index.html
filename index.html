@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APNEX GAMING | Official Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com">
+    <style>
+        body { background: #0f172a; color: #f8fafc; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .gaming-card { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid #334155; }
+        .neon-border { border: 1px solid #3b82f6; box-shadow: 0 0 15px rgba(59, 130, 246, 0.5); }
+        .verified-badge { color: #3b82f6; margin-left: 5px; }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="p-6 flex justify-between items-center border-b border-slate-800">
+        <div class="text-2xl font-black tracking-tighter text-blue-500">APNEX GAMING</div>
+        <div class="flex gap-6 items-center">
+            <span id="server-time" class="text-xs text-slate-400 font-mono"></span>
+            <div class="bg-slate-800 px-4 py-1 rounded-full text-sm border border-slate-700">
+                Admin: <span class="font-bold">SIDHARTH</span> <i class="fas fa-check-circle verified-badge"></i>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Left Column: User Profile & Social -->
+        <div class="space-y-6">
+            <div class="gaming-card p-6 rounded-2xl neon-border">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center text-2xl font-bold">S</div>
+                    <div>
+                        <h2 class="text-xl font-bold">SIDHARTH <i class="fas fa-check-circle verified-badge"></i></h2>
+                        <p class="text-xs text-slate-400">UID: 6771187311</p>
+                    </div>
+                </div>
+                <button onclick="sendFriendRequest('6771187311')" class="w-full bg-blue-600 hover:bg-blue-500 py-2 rounded-lg transition font-bold uppercase text-sm">
+                    <i class="fas fa-user-plus mr-2"></i> Send Friend Request
+                </button>
+            </div>
+
+            <div class="gaming-card p-6 rounded-2xl">
+                <h3 class="font-bold mb-4 border-b border-slate-700 pb-2">Friend Requests</h3>
+                <ul id="request-list" class="text-sm text-slate-400 italic">
+                    <li>No pending requests...</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Middle Column: Custom Matches -->
+        <div class="md:col-span-2 space-y-6">
+            <div class="gaming-card p-8 rounded-2xl relative overflow-hidden">
+                <div class="relative z-10">
+                    <h1 class="text-4xl font-black mb-2 italic">DOMINATE THE ARENA</h1>
+                    <p class="text-slate-400 mb-6">Host or join custom matches with high-performance tick rates.</p>
+                    <div class="flex gap-4">
+                        <button onclick="createMatch()" class="bg-white text-black px-6 py-3 rounded-lg font-bold hover:bg-slate-200 transition">
+                            CREATE CUSTOM MATCH
+                        </button>
+                        <button class="border border-slate-600 px-6 py-3 rounded-lg font-bold hover:bg-slate-800 transition">
+                            JOIN LOBBY
+                        </button>
+                    </div>
+                </div>
+                <i class="fas fa-gamepad absolute -bottom-10 -right-10 text-9xl text-slate-800 rotate-12"></i>
+            </div>
+
+            <!-- Active Match Table -->
+            <div class="gaming-card rounded-2xl overflow-hidden">
+                <div class="p-4 bg-slate-800/50 flex justify-between">
+                    <span class="font-bold uppercase tracking-widest text-xs">Live Matchmaking Lobby</span>
+                    <span class="text-xs text-green-500 flex items-center"><span class="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse"></span> 124 Players Online</span>
+                </div>
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-slate-800/30 text-slate-500 uppercase text-[10px]">
+                        <tr>
+                            <th class="p-4">Host</th>
+                            <th class="p-4">Map/Mode</th>
+                            <th class="p-4">Slots</th>
+                            <th class="p-4">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="match-table">
+                        <!-- Matches injected here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Real-time Clock
+        setInterval(() => {
+            document.getElementById('server-time').innerText = "SERVER TIME: " + new Date().toLocaleTimeString();
+        }, 1000);
+
+        // Enhanced Feature: Create Match
+        function createMatch() {
+            const table = document.getElementById('match-table');
+            const row = document.createElement('tr');
+            row.className = "border-t border-slate-800 hover:bg-slate-800/20 transition";
+            row.innerHTML = `
+                <td class="p-4 font-bold text-blue-400">SIDHARTH</td>
+                <td class="p-4 text-slate-300">Custom Tournament / BR</td>
+                <td class="p-4"><span class="bg-slate-700 px-2 py-1 rounded">1 / 48</span></td>
+                <td class="p-4"><button class="text-xs font-bold text-green-500 hover:underline">JOIN</button></td>
+            `;
+            table.prepend(row);
+            alert("Custom match created by UID 6771187311");
+        }
+
+        // Enhanced Feature: Friend Request
+        function sendFriendRequest(uid) {
+            const list = document.getElementById('request-list');
+            if (list.innerText.includes("No pending")) list.innerHTML = "";
+            
+            const li = document.createElement('li');
+            li.className = "flex justify-between items-center bg-slate-800/50 p-2 rounded mb-2 animate-bounce";
+            li.innerHTML = `<span>Request to: <b>${uid}</b></span> <span class="text-[10px] bg-blue-600 px-1 rounded">PENDING</span>`;
+            list.appendChild(li);
+            
+            setTimeout(() => li.classList.remove('animate-bounce'), 1000);
+        }
+
+        // Initialize with one default match
+        window.onload = createMatch;
+    </script>
+</body>
+</html>
